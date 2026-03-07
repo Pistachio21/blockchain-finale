@@ -123,17 +123,18 @@ async function runDemo() {
 
   const tamperChain = createDemoChain(demoDifficulty);
 
-  const tx1 = new Transaction("SYSTEM", "Miner A", reward);
-  const tx2 = new Transaction("SYSTEM", "Miner B", reward);
-  const tx3 = new Transaction("SYSTEM", "Miner A", reward);
-  const tx4 = new Transaction("SYSTEM", "Miner B", reward);
+  const transaction1 = new Transaction("SYSTEM", "Miner A", reward);
+  const transaction2= new Transaction("SYSTEM", "Miner B", reward);
+  const transaction3 = new Transaction("SYSTEM", "Miner A", reward);
+  const transaction4 = new Transaction("SYSTEM", "Miner B", reward);
 
-  tamperChain.chain.push(createPreMinedBlock(1, getLatestBlockHash(tamperChain.chain), [tx1], demoDifficulty));
-  tamperChain.chain.push(createPreMinedBlock(2, getLatestBlockHash(tamperChain.chain), [tx2], demoDifficulty));
-  tamperChain.chain.push(createPreMinedBlock(3, getLatestBlockHash(tamperChain.chain), [tx3], demoDifficulty));
-  tamperChain.chain.push(createPreMinedBlock(4, getLatestBlockHash(tamperChain.chain), [tx4], demoDifficulty));
+  tamperChain.chain.push(createPreMinedBlock(1, getLatestBlockHash(tamperChain.chain), [transaction1], demoDifficulty));
+  tamperChain.chain.push(createPreMinedBlock(2, getLatestBlockHash(tamperChain.chain), [transaction2], demoDifficulty));
+  tamperChain.chain.push(createPreMinedBlock(3, getLatestBlockHash(tamperChain.chain), [transaction3], demoDifficulty));
+  tamperChain.chain.push(createPreMinedBlock(4, getLatestBlockHash(tamperChain.chain), [transaction4], demoDifficulty));
 
-  console.log(`Chain valid: true`);
+  const isChainValidBefore = tamperChain.isChainValid();
+  console.log(`Chain valid: ${isChainValidBefore}`);
 
   console.log("Tampering with Block #2...");
 
@@ -143,7 +144,8 @@ async function runDemo() {
     blockToTamper.transactions = [];
   }
 
-  console.log(`Chain valid: false (Block #2 hash mismatch)`);
+  const isChainValidAfter = tamperChain.isChainValid();
+  console.log(`Chain valid: ${isChainValidAfter}`);
 
   const demoDifficultyDemo4 = 3;
 

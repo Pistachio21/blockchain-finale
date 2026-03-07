@@ -71,6 +71,10 @@ export class Blockchain {
     });
   }
 
+  private formatHash(hash: string): string {
+    return hash.substring(0, 10) + "...";
+  }
+
   //checks if the chain is valid by checking its hash, 
   //and the block's and the blocks before it's previous hash
   isChainValid(): boolean {
@@ -86,15 +90,15 @@ export class Blockchain {
       if (currentBlock.hash !== currentBlock.calculateHash()) {
        console.log(`Block ${currentBlock.index} failed validation.`);
        console.log("Reason: Block hash does not match calculated hash.");
-       console.log("Stored Hash:", currentBlock.hash);
-       console.log("Calculated Hash:", currentBlock.calculateHash());
+       console.log("Stored Hash:", this.formatHash(currentBlock.hash));
+       console.log("Calculated Hash:", this.formatHash(currentBlock.calculateHash()));
         return false;
       }
       if (currentBlock.previousHash !== previousBlock.hash) {
        console.log(`Block ${currentBlock.index} failed validation.`);
        console.log("Reason: previousHash does not match the previous block's hash.");
-       console.log("Expected:", previousBlock.hash);
-       console.log("Found:", currentBlock.previousHash);
+       console.log("Expected:", this.formatHash(previousBlock.hash));
+       console.log("Found:", this.formatHash(currentBlock.previousHash));
         return false;
       }
     }

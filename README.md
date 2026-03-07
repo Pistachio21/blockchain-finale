@@ -18,3 +18,4 @@ I simulated a multi-miner race by making Block X start at Nonce 0, and Block Y a
 The fork scenario extends the longer block by mining another block, for example, when Node A has a longer blockchain, Node B adopts Node A's chain. This is resolved by checking the lengths of both chains, and when the lengths of the chains are uneven, the longer block's length is adopted by the shorter block, to make the shorter block, be at the same length as the longer block.
 
 ![alt text](image.png)
+![alt text](image-1.png)
