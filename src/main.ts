@@ -108,13 +108,16 @@ async function runDemo() {
 
   console.log(`Winner: Miner A | Coinbase reward: ${reward}`);
   addBalance("Miner A", reward);
+  console.log(`Balances: Miner A: ${balances["Miner A"]} | Miner B: ${balances["Miner B"]} | User B: ${balances["User B"]}`);
 
   console.log("Miner A sends 20 to User B...");
   subtractBalance("Miner A", 20);
   addBalance("User B", 20);
+  console.log(`Balances: Miner A: ${balances["Miner A"]} | Miner B: ${balances["Miner B"]} | User B: ${balances["User B"]}`);
 
   console.log(`Winner: Miner B | Coinbase reward: ${reward}`);
   addBalance("Miner B", reward);
+  console.log(`Balances: Miner A: ${balances["Miner A"]} | Miner B: ${balances["Miner B"]} | User B: ${balances["User B"]}`);
 
   console.log("DEMO 3: Tamper Detection");
 
